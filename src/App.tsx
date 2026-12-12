@@ -1,4 +1,5 @@
 
+import { motion } from 'motion/react'
 import './App.css'
 
 const capabilities = [
@@ -39,6 +40,24 @@ const intelligenceLayers = [
   'Whale Activity Signals',
 ]
 
+const reveal = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.75, ease: 'easeOut' as const },
+  },
+}
+
+const stagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.14,
+    },
+  },
+}
+
 function App() {
   return (
     <main className="site-shell">
@@ -78,36 +97,46 @@ function App() {
         <div className="hero-glow hero-glow-blue" />
         <div className="hero-glow hero-glow-violet" />
 
-        <div className="hero-content">
-          <div className="hero-eyebrow">
+        <motion.div
+          className="hero-content"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: {
+              transition: { staggerChildren: 0.18, delayChildren: 0.2 },
+            },
+          }}
+        >
+          <motion.div className="hero-eyebrow" variants={reveal}>
             <span className="status-dot" />
             INDEPENDENT INTELLIGENCE & INNOVATION COMPANY
-          </div>
+          </motion.div>
 
-          <h1>
+          <motion.h1 variants={reveal}>
             Beyond Intelligence.
             <span>Beyond Boundaries.</span>
-          </h1>
+          </motion.h1>
 
-          <p className="hero-description">
+          <motion.p className="hero-description" variants={reveal}>
             We build intelligent systems and breakthrough technologies
             designed to solve complex problems and expand what is possible.
-          </p>
+          </motion.p>
 
-          <div className="hero-actions">
+          <motion.div className="hero-actions" variants={reveal}>
             <a className="button-primary" href="#vision">
               Explore our vision <span>↗</span>
             </a>
             <a className="button-secondary" href="#products">
               Discover our products
             </a>
-          </div>
+          </motion.div>
 
-          <div className="hero-footer">
+          <motion.div className="hero-footer" variants={reveal}>
             <span>BUILT FOR WHAT&apos;S NEXT</span>
             <span>INNOVATION WITHOUT LIMITS</span>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         <div className="hero-scroll">
           <span />
@@ -115,7 +144,14 @@ function App() {
         </div>
       </section>
 
-      <section className="intro-section section-pad" id="vision">
+      <motion.section
+        className="intro-section section-pad"
+        id="vision"
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.15 }}
+      >
         <div className="section-kicker">01 / THE VISION</div>
         <div className="intro-grid">
           <h2>
@@ -142,9 +178,16 @@ function App() {
           <span className="vision-line-mark" />
           <span>REAL-WORLD IMPACT</span>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="capabilities-section section-pad" id="capabilities">
+      <motion.section
+        className="capabilities-section section-pad"
+        id="capabilities"
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.12 }}
+      >
         <div className="section-heading">
           <div>
             <div className="section-kicker">02 / OUR FOCUS</div>
@@ -156,9 +199,20 @@ function App() {
           </p>
         </div>
 
-        <div className="capability-grid">
+        <motion.div
+          className="capability-grid"
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.15 }}
+        >
           {capabilities.map((item) => (
-            <article className="capability-card" key={item.number}>
+            <motion.article
+              className="capability-card"
+              key={item.number}
+              variants={reveal}
+              whileHover={{ y: -7, transition: { duration: 0.25 } }}
+            >
               <div className="capability-top">
                 <span>{item.number}</span>
                 <span className="card-arrow">↗</span>
@@ -168,12 +222,19 @@ function App() {
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
-      </section>
+        </motion.div>
+      </motion.section>
 
-      <section className="product-section section-pad" id="products">
+      <motion.section
+        className="product-section section-pad"
+        id="products"
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.08 }}
+      >
         <div className="section-kicker">03 / FLAGSHIP PRODUCT</div>
 
         <div className="product-heading">
@@ -197,7 +258,13 @@ function App() {
           </div>
         </div>
 
-        <div className="intel-showcase">
+        <motion.div
+          className="intel-showcase"
+          initial={{ opacity: 0, y: 45, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.12 }}
+          transition={{ duration: 0.9, ease: 'easeOut' }}
+        >
           <div className="intel-topbar">
             <div className="intel-brand">
               <span className="intel-mark">CI</span>
@@ -231,23 +298,29 @@ function App() {
                 <span className="demo-chip">CONCEPT UI</span>
               </div>
 
-              <div className="metric-grid">
-                <div className="metric-card">
+              <motion.div
+                className="metric-grid"
+                variants={stagger}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: false, amount: 0.2 }}
+              >
+                <motion.div className="metric-card" variants={reveal}>
                   <span>OPEN INTEREST</span>
                   <strong>OI</strong>
                   <small>Derivatives positioning</small>
-                </div>
-                <div className="metric-card">
+                </motion.div>
+                <motion.div className="metric-card" variants={reveal}>
                   <span>FUNDING RATE</span>
                   <strong>FR</strong>
                   <small>Market sentiment context</small>
-                </div>
-                <div className="metric-card">
+                </motion.div>
+                <motion.div className="metric-card" variants={reveal}>
                   <span>LONG / SHORT</span>
                   <strong>L/S</strong>
                   <small>Positioning analysis</small>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
 
               <div className="dashboard-lower">
                 <div className="signal-panel">
@@ -277,7 +350,9 @@ function App() {
                         vectorEffect="non-scaling-stroke"
                       />
                     </svg>
-                    <span className="chart-note">Illustrative visualization — not live data</span>
+                    <span className="chart-note">
+                      Illustrative visualization — not live data
+                    </span>
                   </div>
                 </div>
 
@@ -297,7 +372,7 @@ function App() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <div className="product-bottom">
           <p>
@@ -308,9 +383,15 @@ function App() {
             Discuss CryptoIntel <span>↗</span>
           </a>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="frontiers-section section-pad">
+      <motion.section
+        className="frontiers-section section-pad"
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.15 }}
+      >
         <div className="section-kicker">04 / BEYOND THE FIRST PRODUCT</div>
         <div className="frontiers-content">
           <div>
@@ -324,7 +405,10 @@ function App() {
               engineering and problem-solving technologies.
             </p>
           </div>
-          <div className="frontier-card">
+          <motion.div
+            className="frontier-card"
+            whileHover={{ y: -6, transition: { duration: 0.25 } }}
+          >
             <span className="frontier-number">FUTURE RESEARCH DIRECTION</span>
             <h3>Genesis AI</h3>
             <p>
@@ -332,11 +416,18 @@ function App() {
               on learning, engineering guidance and solving complex problems.
             </p>
             <span className="frontier-status">CONCEPT / PLANNED RESEARCH</span>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="journey-section section-pad" id="journey">
+      <motion.section
+        className="journey-section section-pad"
+        id="journey"
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.15 }}
+      >
         <div className="section-kicker">05 / HOW WE BUILD</div>
         <div className="section-heading">
           <h2>From ideas to implementation.</h2>
@@ -346,24 +437,41 @@ function App() {
           </p>
         </div>
 
-        <div className="journey-steps">
+        <motion.div
+          className="journey-steps"
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.15 }}
+        >
           {['Research', 'Architecture', 'Development', 'Testing', 'Deployment'].map(
             (step, index) => (
-              <div className="journey-step" key={step}>
+              <motion.div
+                className="journey-step"
+                key={step}
+                variants={reveal}
+              >
                 <span>0{index + 1}</span>
                 <strong>{step}</strong>
                 {index < 4 && <i />}
-              </div>
+              </motion.div>
             ),
           )}
-        </div>
+        </motion.div>
         <p className="journey-note">
           Our flagship product, CryptoIntel, is currently in development
           and testing.
         </p>
-      </section>
+      </motion.section>
 
-      <footer className="contact-section section-pad" id="contact">
+      <motion.footer
+        className="contact-section section-pad"
+        id="contact"
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.12 }}
+      >
         <div className="section-kicker">06 / CONNECT</div>
         <div className="contact-content">
           <h2>
@@ -391,7 +499,7 @@ function App() {
           <span>BEYOND INTELLIGENCE. BEYOND BOUNDARIES.</span>
           <span>© {new Date().getFullYear()} INFLUX BLOCKMIND</span>
         </div>
-      </footer>
+      </motion.footer>
     </main>
   )
 }
