@@ -52,9 +52,7 @@ const reveal = {
 const stagger = {
   hidden: {},
   visible: {
-    transition: {
-      staggerChildren: 0.14,
-    },
+    transition: { staggerChildren: 0.14 },
   },
 }
 
@@ -81,21 +79,35 @@ function App() {
         </a>
       </header>
 
+      {/* HERO SECTION */}
       <section className="hero-section" id="home">
+        <div className="hero-glow hero-glow-blue" />
+        <div className="hero-glow hero-glow-violet" />
+
         <video
-          className="hero-video"
+          className="hero-video-background"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
         >
-          <source src="/hero-global-network.mp4" type="video/mp4" />
+          <source
+            src="/videos/influx-earth-hero.mp4"
+            type="video/mp4"
+          />
         </video>
-
-        <div className="hero-glow hero-glow-blue" />
-        <div className="hero-glow hero-glow-violet" />
 
         <motion.div
           className="hero-content"
@@ -144,6 +156,7 @@ function App() {
         </div>
       </section>
 
+      {/* VISION SECTION */}
       <motion.section
         className="intro-section section-pad"
         id="vision"
@@ -153,11 +166,13 @@ function App() {
         viewport={{ once: false, amount: 0.15 }}
       >
         <div className="section-kicker">01 / THE VISION</div>
+
         <div className="intro-grid">
           <h2>
             Intelligence should
             <span> create possibilities.</span>
           </h2>
+
           <div className="intro-copy">
             <p>
               INFLUX BLOCKMIND is an independent technology venture focused on
@@ -171,6 +186,7 @@ function App() {
             </p>
           </div>
         </div>
+
         <div className="vision-line">
           <span>ONE VISION</span>
           <span className="vision-line-mark" />
@@ -180,6 +196,7 @@ function App() {
         </div>
       </motion.section>
 
+      {/* CAPABILITIES SECTION */}
       <motion.section
         className="capabilities-section section-pad"
         id="capabilities"
@@ -217,6 +234,7 @@ function App() {
                 <span>{item.number}</span>
                 <span className="card-arrow">↗</span>
               </div>
+
               <div>
                 <div className="capability-tag">{item.tag}</div>
                 <h3>{item.title}</h3>
@@ -227,6 +245,7 @@ function App() {
         </motion.div>
       </motion.section>
 
+      {/* CRYPTOINTEL PRODUCT SECTION */}
       <motion.section
         className="product-section section-pad"
         id="products"
@@ -243,15 +262,18 @@ function App() {
               <span className="status-dot" />
               DEVELOPMENT & TESTING
             </div>
+
             <h2>
               Meet <span>CryptoIntel.</span>
             </h2>
+
             <p className="product-description">
               Intelligence beyond trading. A market intelligence platform
               designed to bring multiple layers of crypto market data into
               one analytical view.
             </p>
           </div>
+
           <div className="product-index">
             <span>PRODUCT</span>
             <strong>01</strong>
@@ -270,7 +292,9 @@ function App() {
               <span className="intel-mark">CI</span>
               <span>CRYPTOINTEL</span>
             </div>
-            <span className="preview-label">ILLUSTRATIVE PRODUCT PREVIEW</span>
+            <span className="preview-label">
+              ILLUSTRATIVE PRODUCT PREVIEW
+            </span>
           </div>
 
           <div className="intel-body">
@@ -281,6 +305,7 @@ function App() {
               <span className="sidebar-item">◈ Liquidity analysis</span>
               <span className="sidebar-item">◈ Whale intelligence</span>
               <span className="sidebar-item">◈ Signal research</span>
+
               <div className="sidebar-bottom">
                 <span className="sidebar-heading">SYSTEM STATUS</span>
                 <span className="system-status">
@@ -292,7 +317,9 @@ function App() {
             <div className="intel-dashboard">
               <div className="dashboard-heading">
                 <div>
-                  <span className="dashboard-overline">MARKET INTELLIGENCE</span>
+                  <span className="dashboard-overline">
+                    MARKET INTELLIGENCE
+                  </span>
                   <h3>BTC Market Overview</h3>
                 </div>
                 <span className="demo-chip">CONCEPT UI</span>
@@ -310,11 +337,13 @@ function App() {
                   <strong>OI</strong>
                   <small>Derivatives positioning</small>
                 </motion.div>
+
                 <motion.div className="metric-card" variants={reveal}>
                   <span>FUNDING RATE</span>
                   <strong>FR</strong>
                   <small>Market sentiment context</small>
                 </motion.div>
+
                 <motion.div className="metric-card" variants={reveal}>
                   <span>LONG / SHORT</span>
                   <strong>L/S</strong>
@@ -328,8 +357,10 @@ function App() {
                     <span>INTELLIGENCE SIGNAL FLOW</span>
                     <span>CONCEPT</span>
                   </div>
+
                   <div className="signal-visual">
                     <div className="signal-grid-lines" />
+
                     <svg
                       viewBox="0 0 600 170"
                       role="img"
@@ -342,6 +373,7 @@ function App() {
                           <stop offset="100%" stopColor="#9b8cff" />
                         </linearGradient>
                       </defs>
+
                       <path
                         d="M0 125 L45 112 L82 120 L120 86 L160 101 L205 70 L245 90 L285 48 L330 68 L370 40 L410 63 L450 30 L495 52 L540 20 L600 34"
                         fill="none"
@@ -350,6 +382,7 @@ function App() {
                         vectorEffect="non-scaling-stroke"
                       />
                     </svg>
+
                     <span className="chart-note">
                       Illustrative visualization — not live data
                     </span>
@@ -361,6 +394,7 @@ function App() {
                     <span>DATA LAYERS</span>
                     <span>04</span>
                   </div>
+
                   {intelligenceLayers.map((layer, index) => (
                     <div className="layer-row" key={layer}>
                       <span>0{index + 1}</span>
@@ -379,12 +413,14 @@ function App() {
             Bringing derivatives, liquidity and positioning intelligence
             together to support deeper market understanding.
           </p>
+
           <a href="#contact" className="text-link">
             Discuss CryptoIntel <span>↗</span>
           </a>
         </div>
       </motion.section>
 
+      {/* FUTURE FRONTIERS */}
       <motion.section
         className="frontiers-section section-pad"
         variants={reveal}
@@ -392,34 +428,44 @@ function App() {
         whileInView="visible"
         viewport={{ once: false, amount: 0.15 }}
       >
-        <div className="section-kicker">04 / BEYOND THE FIRST PRODUCT</div>
+        <div className="section-kicker">
+          04 / BEYOND THE FIRST PRODUCT
+        </div>
+
         <div className="frontiers-content">
           <div>
             <h2>
               One product is
               <span> only the beginning.</span>
             </h2>
+
             <p>
               Our long-term direction extends beyond market intelligence.
               We aim to explore new forms of AI, intelligent assistance,
               engineering and problem-solving technologies.
             </p>
           </div>
+
           <motion.div
             className="frontier-card"
             whileHover={{ y: -6, transition: { duration: 0.25 } }}
           >
-            <span className="frontier-number">FUTURE RESEARCH DIRECTION</span>
+            <span className="frontier-number">
+              FUTURE RESEARCH DIRECTION
+            </span>
             <h3>Genesis AI</h3>
             <p>
               A long-term research vision for an intelligent system focused
               on learning, engineering guidance and solving complex problems.
             </p>
-            <span className="frontier-status">CONCEPT / PLANNED RESEARCH</span>
+            <span className="frontier-status">
+              CONCEPT / PLANNED RESEARCH
+            </span>
           </motion.div>
         </div>
       </motion.section>
 
+      {/* JOURNEY SECTION */}
       <motion.section
         className="journey-section section-pad"
         id="journey"
@@ -429,6 +475,7 @@ function App() {
         viewport={{ once: false, amount: 0.15 }}
       >
         <div className="section-kicker">05 / HOW WE BUILD</div>
+
         <div className="section-heading">
           <h2>From ideas to implementation.</h2>
           <p>
@@ -444,26 +491,32 @@ function App() {
           whileInView="visible"
           viewport={{ once: false, amount: 0.15 }}
         >
-          {['Research', 'Architecture', 'Development', 'Testing', 'Deployment'].map(
-            (step, index) => (
-              <motion.div
-                className="journey-step"
-                key={step}
-                variants={reveal}
-              >
-                <span>0{index + 1}</span>
-                <strong>{step}</strong>
-                {index < 4 && <i />}
-              </motion.div>
-            ),
-          )}
+          {[
+            'Research',
+            'Architecture',
+            'Development',
+            'Testing',
+            'Deployment',
+          ].map((step, index) => (
+            <motion.div
+              className="journey-step"
+              key={step}
+              variants={reveal}
+            >
+              <span>0{index + 1}</span>
+              <strong>{step}</strong>
+              {index < 4 && <i />}
+            </motion.div>
+          ))}
         </motion.div>
+
         <p className="journey-note">
           Our flagship product, CryptoIntel, is currently in development
           and testing.
         </p>
       </motion.section>
 
+      {/* CONTACT SECTION WITH AI GUIDE PHOTO */}
       <motion.footer
         className="contact-section section-pad"
         id="contact"
@@ -473,22 +526,59 @@ function App() {
         viewport={{ once: false, amount: 0.12 }}
       >
         <div className="section-kicker">06 / CONNECT</div>
-        <div className="contact-content">
-          <h2>
-            Let&apos;s build
-            <span> what comes next.</span>
-          </h2>
-          <p>
-            Interested in our vision, technology or potential collaboration?
-            We welcome meaningful conversations.
-          </p>
-          <a className="button-primary" href="mailto:contact@influxblockmind.com">
-            Start a conversation <span>↗</span>
-          </a>
-          <span className="contact-email-note">
-            Replace this email address with your official contact email before launch.
-          </span>
+
+        <div className="contact-layout">
+          <div className="contact-content">
+            <div className="contact-assistant-label">
+              <span className="status-dot" />
+              YOUR GATEWAY TO INFLUX BLOCKMIND
+            </div>
+
+            <h2>
+              Let&apos;s build
+              <span> what comes next.</span>
+            </h2>
+
+            <p>
+              Interested in our vision, technology or potential collaboration?
+              Our AI guide is here to welcome you. Let&apos;s start a meaningful
+              conversation about what we can create together.
+            </p>
+
+            <a
+              className="button-primary"
+              href="mailto:contact@influxblockmind.com"
+            >
+              Start a conversation <span>↗</span>
+            </a>
+
+            <span className="contact-email-note">
+              Replace this email address with your official contact email
+              before launch.
+            </span>
+          </div>
+
+          <div
+            className="contact-presenter"
+            aria-label="INFLUX BLOCKMIND AI guide"
+          >
+            <div className="contact-presenter-glow" />
+            <div className="contact-presenter-orbit contact-presenter-orbit-one" />
+            <div className="contact-presenter-orbit contact-presenter-orbit-two" />
+
+            <img
+              src="/images/influx-ai-contact.png"
+              alt="INFLUX BLOCKMIND futuristic AI guide"
+              loading="lazy"
+            />
+
+            <div className="contact-presenter-caption">
+              <span className="contact-presenter-live-dot" />
+              INFLUX AI GUIDE
+            </div>
+          </div>
         </div>
+
         <div className="footer-bottom">
           <a className="brand footer-brand" href="#home">
             <span className="brand-mark">IB</span>
@@ -496,6 +586,7 @@ function App() {
               INFLUX <strong>BLOCKMIND</strong>
             </span>
           </a>
+
           <span>BEYOND INTELLIGENCE. BEYOND BOUNDARIES.</span>
           <span>© {new Date().getFullYear()} INFLUX BLOCKMIND</span>
         </div>
