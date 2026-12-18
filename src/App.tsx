@@ -61,7 +61,13 @@ function App() {
     <main className="site-shell">
       <header className="navbar">
         <a className="brand" href="#home" aria-label="INFLUX BLOCKMIND home">
-          <span className="brand-mark">IB</span>
+          <img
+            className="brand-symbol"
+            src="/images/influx-blockmind-symbol.png"
+            alt=""
+            aria-hidden="true"
+            style={{ width: 42, height: 42, objectFit: 'contain', display: 'block' }}
+          />
           <span className="brand-name">
             INFLUX <strong>BLOCKMIND</strong>
           </span>
@@ -547,15 +553,11 @@ function App() {
 
             <a
               className="button-primary"
-              href="mailto:contact@influxblockmind.com"
+              href="mailto:rajesh20101989@gmail.com"
             >
               Start a conversation <span>↗</span>
             </a>
 
-            <span className="contact-email-note">
-              Replace this email address with your official contact email
-              before launch.
-            </span>
           </div>
 
           <div
@@ -581,7 +583,13 @@ function App() {
 
         <div className="footer-bottom">
           <a className="brand footer-brand" href="#home">
-            <span className="brand-mark">IB</span>
+            <img
+              className="brand-symbol"
+              src="/images/influx-blockmind-symbol.png"
+              alt=""
+              aria-hidden="true"
+              style={{ width: 32, height: 32, objectFit: 'contain', display: 'block' }}
+            />
             <span className="brand-name">
               INFLUX <strong>BLOCKMIND</strong>
             </span>
