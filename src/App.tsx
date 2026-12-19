@@ -1,6 +1,7 @@
 
 import { motion } from 'motion/react'
 import './App.css'
+import BackToTop from './components/BackToTop'
 
 const capabilities = [
   {
@@ -599,6 +600,7 @@ function App() {
           <span>© {new Date().getFullYear()} INFLUX BLOCKMIND</span>
         </div>
       </motion.footer>
+      <BackToTop />
     </main>
   )
 }
