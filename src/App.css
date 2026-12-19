@@ -1585,3 +1585,9 @@
     height: 44px;
   }
 }
+/* HIDE SCROLL INDICATOR ON MOBILE */
+@media (max-width: 700px) {
+  .hero-scroll {
+    display: none;
+  }
+}
